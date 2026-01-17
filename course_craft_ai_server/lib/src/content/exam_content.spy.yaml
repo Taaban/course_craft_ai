@@ -1,0 +1,8 @@
+class: ExamContent
+table: exam_content
+fields:
+  examId: int
+  question: String
+  questionType: String
+  options: List<String>?
+  correctIndex: int?

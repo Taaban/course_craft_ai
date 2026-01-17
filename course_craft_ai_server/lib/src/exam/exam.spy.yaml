@@ -1,0 +1,10 @@
+class: Exam
+table: exam
+fields:
+  courseId: int
+  examName: String
+  examDetail: String
+  topic: String
+  status: String
+
+

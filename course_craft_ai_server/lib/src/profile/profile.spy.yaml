@@ -1,0 +1,8 @@
+class: Profile
+table: profiles
+fields:
+  userId: int
+  fullName: String
+  bio: String?
+  geminiApiKey: String
+  createdAt: DateTime

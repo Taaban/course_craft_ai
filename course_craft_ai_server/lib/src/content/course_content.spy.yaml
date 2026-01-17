@@ -1,0 +1,6 @@
+class: Content
+table: contents
+fields:
+  topicId: int
+  body: String
+  createdAt: DateTime

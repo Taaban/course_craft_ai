@@ -1,0 +1,10 @@
+class: Course
+table: courses
+fields:
+  userId: int
+  name: String
+  instructions: String
+  duration: int
+  examCount: int?
+  createdAt: DateTime
+  status: String

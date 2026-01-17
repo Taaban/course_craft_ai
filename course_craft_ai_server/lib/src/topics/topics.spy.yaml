@@ -1,0 +1,9 @@
+class: Topic
+table: topics
+fields:
+  courseId: int
+  topic: String
+  day: int
+  instructions: String
+  createdAt: DateTime
+  status: String
