@@ -72,36 +72,78 @@ class _AddDetailsScreenState extends State<AddDetailsScreen> {
                     : 'Enter your name, bio and your Gemini API key to get started.\n Note: You can find your API key by logging in to google ai studio',
                 style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
-              )),
-              const Spacer(),
-              TextField(
-                  controller: nameController,
-                  decoration: const InputDecoration(labelText: 'Full Name')),
-              const SizedBox(height: 16),
-              TextField(
-                  controller: bioController,
-                  decoration: const InputDecoration(labelText: 'Bio')),
-              const SizedBox(height: 16),
-              TextField(
-                  controller: geminiApiKeyController,
-                  decoration: const InputDecoration(labelText: 'Your Gemini API Key')),
-              const Spacer(),
-              ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.lightBlue,
-                  ),
-                  onPressed: _saveProfile,
-                  child: const Padding(
-                    padding:
-                        EdgeInsets.only(top: 8.0, bottom: 8.0, left: 15, right: 15),
-                    child: Text('Save',
-                        style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white)),
-                  )),
-            ],
-          ),
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.grey.shade700,
+                  height: 1.4,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 32),
+
+            // Name Field
+            TextField(
+              controller: nameController,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(
+                labelText: 'Full Name',
+                prefixIcon: Icon(Icons.person),
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Bio Field
+            TextField(
+              controller: bioController,
+              maxLines: 3,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(
+                labelText: 'Bio',
+                prefixIcon: Icon(Icons.info_outline),
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // API Key Field
+            TextField(
+              controller: geminiApiKeyController,
+              obscureText: true,
+              decoration: const InputDecoration(
+                labelText: 'Gemini API Key',
+                prefixIcon: Icon(Icons.key),
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 32),
+
+            // Save Button
+            ElevatedButton(
+              onPressed: _saveProfile,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.lightBlue,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              child: const Text(
+                'Save',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+          ],
         ),
       ),
     );
