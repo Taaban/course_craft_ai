@@ -53,53 +53,55 @@ class _AddDetailsScreenState extends State<AddDetailsScreen> {
     return Scaffold(
       appBar: AppBar(
           title: Text(widget.profile != null ? 'Edit Details' : 'Add Details')),
-      body: Padding(
-        padding: const EdgeInsets.all(35),
-        child: Column(
-          children: [
-            const Center(
-              child: Text(
-                'Teacher AI',
-                style: TextStyle(fontSize: 45, fontWeight: FontWeight.bold),
-              ),
-            ),
-            const Spacer(),
-            Center(
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(35),
+          child: Column(
+            children: [
+              const Center(
                 child: Text(
-              widget.profile != null
-                  ? 'Edit your name and bio.'
-                  : 'Enter your name, bio and your Gemini API key to get started.\n Note: You can find your API key by logging in to google ai studio',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              textAlign: TextAlign.center,
-            )),
-            const Spacer(),
-            TextField(
-                controller: nameController,
-                decoration: const InputDecoration(labelText: 'Full Name')),
-            const SizedBox(height: 16),
-            TextField(
-                controller: bioController,
-                decoration: const InputDecoration(labelText: 'Bio')),
-            const SizedBox(height: 16),
-            TextField(
-                controller: geminiApiKeyController,
-                decoration: const InputDecoration(labelText: 'Your Gemini API Key')),
-            const Spacer(),
-            ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.lightBlue,
+                  'Teacher AI',
+                  style: TextStyle(fontSize: 45, fontWeight: FontWeight.bold),
                 ),
-                onPressed: _saveProfile,
-                child: const Padding(
-                  padding:
-                      EdgeInsets.only(top: 8.0, bottom: 8.0, left: 15, right: 15),
-                  child: Text('Save',
-                      style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white)),
-                )),
-          ],
+              ),
+              const Spacer(),
+              Center(
+                  child: Text(
+                widget.profile != null
+                    ? 'Edit your name and bio.'
+                    : 'Enter your name, bio and your Gemini API key to get started.\n Note: You can find your API key by logging in to google ai studio',
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              )),
+              const Spacer(),
+              TextField(
+                  controller: nameController,
+                  decoration: const InputDecoration(labelText: 'Full Name')),
+              const SizedBox(height: 16),
+              TextField(
+                  controller: bioController,
+                  decoration: const InputDecoration(labelText: 'Bio')),
+              const SizedBox(height: 16),
+              TextField(
+                  controller: geminiApiKeyController,
+                  decoration: const InputDecoration(labelText: 'Your Gemini API Key')),
+              const Spacer(),
+              ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.lightBlue,
+                  ),
+                  onPressed: _saveProfile,
+                  child: const Padding(
+                    padding:
+                        EdgeInsets.only(top: 8.0, bottom: 8.0, left: 15, right: 15),
+                    child: Text('Save',
+                        style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white)),
+                  )),
+            ],
+          ),
         ),
       ),
     );
