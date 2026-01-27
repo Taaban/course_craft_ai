@@ -52,25 +52,38 @@ class _AddDetailsScreenState extends State<AddDetailsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          title: Text(widget.profile != null ? 'Edit Details' : 'Add Details')),
+        title: Text(
+          widget.profile != null ? 'Edit Details' : 'Add Details',
+        ),
+        centerTitle: true,
+      ),
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(35),
-          child: Column(
-            children: [
-              const Center(
-                child: Text(
-                  'Teacher AI',
-                  style: TextStyle(fontSize: 45, fontWeight: FontWeight.bold),
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 20),
+
+            // App Title
+            const Center(
+              child: Text(
+                'Teacher AI',
+                style: TextStyle(
+                  fontSize: 42,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-              const Spacer(),
-              Center(
-                  child: Text(
+            ),
+
+            const SizedBox(height: 12),
+
+            // Subtitle
+            Center(
+              child: Text(
                 widget.profile != null
                     ? 'Edit your name and bio.'
-                    : 'Enter your name, bio and your Gemini API key to get started.\n Note: You can find your API key by logging in to google ai studio',
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    : 'Enter your name, bio and Gemini API key to get started.\n\n'
+                    'You can find your API key from Google AI Studio.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 16,
@@ -148,4 +161,5 @@ class _AddDetailsScreenState extends State<AddDetailsScreen> {
       ),
     );
   }
+
 }
